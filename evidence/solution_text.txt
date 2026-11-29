@@ -17,7 +17,7 @@ Markdown + Word chapter of the external-communication tone guide for a business 
 
 ## Acceptance-criteria mapping
 
-1. "Each of the 5 headline structures includes 2 examples, with all main headlines not exceeding 12 characters" — five fixed structures (benefit / scenario / number / question / manifesto) × 2 examples = 10 main titles, each 4-6 NFC characters (well within the 12-character cap; the examples are complete natural phrases, not truncated); each subtitle is a separate field, longest 16 characters (limit 24). `tools/verify_chapter.py` checks `headline_structures`, `examples_each_2`, `main_title<=12`, `subtitle<=24`; out-of-limit lines are rewritten, never truncated mid-word.
+1. "Each of the 5 headline structures includes 2 examples, with all main headlines not exceeding 12 characters" — five fixed structures (benefit / scenario / number / question / manifesto) × 2 examples = 10 main titles, each 3-5 NFC characters (well within the 12-character cap; the examples are complete natural phrases, not truncated); each subtitle is a separate field, longest 16 characters (limit 24). `tools/verify_chapter.py` checks `headline_structures`, `examples_each_2`, `main_title<=12`, `subtitle<=24`; out-of-limit lines are rewritten, never truncated mid-word.
 
 2. "Each of the 3 social media formats includes a template and example, with short post examples not exceeding 140 characters" — three formats: long image-text post (3-line hook, subheads, single CTA), short post, and a 30-second vertical video script (~120 characters with 0-5s / 5-18s / 18-25s / 25-30s marks). Each has a template and a filled example. The short post is 114 NFC characters (limit 140). Gates: `social_formats==3`, `template_and_example_each`, `short_post<=140`, `video_script_30s`.
 
@@ -27,7 +27,7 @@ Markdown + Word chapter of the external-communication tone guide for a business 
 
 5. "All examples use fictional companies and characters" — invented entities (Northwind Labs, Lumen Works, Aster Trading) and people (Ms. Rowan, Mr. Vale, both marked fictional). Denylist scan over the chapter and press release returns zero hits. Hashtags: at most 3 per post, business-relevant only (sample uses 2). Gates: `all_fictional`, `real_brand_hits==0`, `hashtags<=3`.
 
-Press release: inverted pyramid, 5W mapping table, fictional byline ("平台运营负责人（虚构）"); no advertising-law absolutes or return guarantees. Two distinct files, two measured counts: the standalone `tables/press_release.md` body has 941 Chinese characters (measured by `tools/verify_chapter.py`, reported as `press_800_1200: chinese_chars=941` in the log); the version embedded in the chapter has 1,177 Chinese characters (counted from the chapter file, recorded in `tables/press_release_count.txt`). Both are within the required 800-1,200 band. Gates: `press_5w`, `press_fictional_byline`, `press_800_1200`, `press_no_absolutives`.
+Press release: inverted pyramid, 5W mapping table, fictional byline ("平台运营负责人（虚构）"); no advertising-law absolutes or return guarantees. Two distinct files, two measured counts: the standalone `tables/press_release.md` body has 939 Chinese characters (measured by `tools/verify_chapter.py`, reported as `press_800_1200: standalone CJK=939` in the log); the version embedded in the chapter has 1,172 Chinese characters (counted from the chapter file, recorded in `tables/press_release_count.txt`). Both are within the required 800-1,200 band. Gates: `press_5w`, `press_fictional_byline`, `press_800_1200`, `press_no_absolutives`.
 
 ## Verification record (real commands and raw outputs)
 
@@ -56,8 +56,8 @@ PASS real_brand_hits==0: hits=[]
 PASS hashtags<=3: sample tags=['#资源对接', '#会员活动']
 PASS press_5w: 5W mapping table
 PASS press_fictional_byline: fictional byline
-PASS press_800_1200: standalone CJK=941
-PASS press_embedded_800_1200: embedded CJK=1177
+PASS press_800_1200: standalone CJK=939
+PASS press_embedded_800_1200: embedded CJK=1172
 PASS press_no_absolutives: no advertising-law absolutes in body (meta-lines excluded)
 TOTAL 23/23
 ```
@@ -79,7 +79,7 @@ OK -> word/external_communication_chapter.docx
 
 Pre-handoff mechanical check reported PASS on all six gates (desensitization / banned words / number consistency / named files / screenshot validity / repository state).
 
-Delivery availability and confidentiality: all named deliverables are committed to the public repository at the stated commit and retrievable anonymously — the submission text is a summary; the complete Markdown, the Word file, the verification script, its raw log and the count record are in the repository (verified by git ls-files and by the pre-handoff named-files check). The chapter contains no internal roadmap, workload estimate, or module names: the fictional press release says only that the first phase proceeds in stages and that a separate launch notice will follow. Every company and person in the samples is invented.
+Delivery availability and confidentiality: all named deliverables are committed to the public repository at the stated commit and retrievable anonymously, as required by the platform delivery rule (code and multi-file deliverables in a public GitHub repo, with the repo address and commit stated in the submission text); the submission text is only a summary; the complete Markdown, the Word file, the verification script, its raw log and the count record are in the repository (verified by git ls-files and by the pre-handoff named-files check). The chapter contains no internal roadmap, workload estimate, or module names: the fictional press release says only that the first phase proceeds in stages and that a separate launch notice will follow. Every company and person in the samples is invented.
 
 Domain knowledge sources (already in the local knowledge base, so no extra expert extraction was needed for this order): 知识卡-品牌文案与语气指南方法论_20261122 and 知识卡-广告法禁用词与文案合规词表_20261128.
 

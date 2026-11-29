@@ -31,8 +31,8 @@ PASS real_brand_hits==0: hits=[]
 PASS hashtags<=3: sample tags=['#资源对接', '#会员活动']
 PASS press_5w: 5W mapping table
 PASS press_fictional_byline: fictional byline
-PASS press_800_1200: standalone CJK=941
-PASS press_embedded_800_1200: embedded CJK=1177
+PASS press_800_1200: standalone CJK=939
+PASS press_embedded_800_1200: embedded CJK=1172
 PASS press_no_absolutives: no advertising-law absolutes in body (meta-lines excluded)
 TOTAL 23/23
 ```
@@ -63,7 +63,7 @@ Word 内容层独立复核：3 个真实表格、77 段落、反引号/markdown 
 - 主标题 3–5 NFC 字（≤12）；副标题脚本逐条解析（≤24）
 - 短帖 114 NFC 字（从章节 code fence 解析，≤140）
 - 口播台词约 120 中文字（4 个时间段台词实测）
-- 新闻稿独立文件 941 中文字；章节嵌入版 1177 中文字（两者均在 800–1200 区间）
+- 新闻稿独立文件 939 中文字；章节嵌入版 1172 中文字（两者均在 800–1200 区间）
 
 ## 机械预检
 

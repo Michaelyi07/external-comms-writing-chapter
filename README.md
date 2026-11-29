@@ -10,13 +10,13 @@
 | `word/external_communication_chapter.docx` | 同内容 Word 版（python-docx 原生重建，四门禁 PASS） |
 | `tables/press_release.md` | 新闻稿示范原件与 5W 映射表 |
 | `tables/press_release_count.txt` | 字数/计数实测记录 |
-| `tools/verify_chapter.py` | 20 项自动闸（AC 逐条映射） |
-| `verification_log.md` | 真实运行输出（20/20 PASS） |
+| `tools/verify_chapter.py` | 23 项自动闸（AC 逐条映射） |
+| `verification_log.md` | 真实运行输出（23/23 PASS） |
 
 ## 运行验证
 
 ```bash
-python tools/verify_chapter.py     # 20/20 PASS
+python tools/verify_chapter.py     # 23/23 PASS
 ```
 
 内容门禁链（docx-formal-report 四命令）：`md_content_gate` → `build_docx_md` → `docx_precheck` → `docx_output_qa`，全部 PASS。

@@ -18,7 +18,7 @@ PASS real_brand_hits==0: hits=[]
 PASS hashtags<=3: sample tags=['#资源对接', '#会员活动']
 PASS press_5w: 5W mapping table
 PASS press_fictional_byline: fictional byline
-PASS press_800_1200: standalone CJK=941
-PASS press_embedded_800_1200: embedded CJK=1177
+PASS press_800_1200: standalone CJK=939
+PASS press_embedded_800_1200: embedded CJK=1172
 PASS press_no_absolutives: no advertising-law absolutes in body (meta-lines excluded)
 TOTAL 23/23
