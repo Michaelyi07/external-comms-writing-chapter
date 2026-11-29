@@ -1,23 +1,81 @@
-Solution — External Communication Writing Chapter
+Public GitHub repository (anonymously retrievable): https://github.com/Michaelyi07/external-comms-writing-chapter
+Delivery commit: @HEAD@ (@HEAD7@, pushed 2026-11-29). Default branch: master.
 
-Public repo (anonymously retrievable, contains every file named below):
-https://github.com/Michaelyi07/{repo}
-Commit: @HEAD7@ (pushed @TODAY@; full SHA @HEAD@).
+# Tone Guide Chapter 4 — External Communication Writing（S4-BRAND-005）
 
-## Deliverables (all in the repo)
+Markdown + Word chapter of the external-communication tone guide for a business membership space: poster headlines, social posts, event introductions, press release / launch announcement, member stories, and hashtags. All samples use fictional companies and people; no real business, person, or customer name.
 
-(TODO 逐件列出，正文点名的每个文件必须 git ls-files 可查)
+## Files named in this text (all in the repo, verifiable via git ls-files)
 
-## Acceptance criteria — how each is met and verified
+- `tables/external_communication_chapter.md` — chapter body (Markdown, with the press release embedded)
+- `word/external_communication_chapter.docx` — same content as Word, produced by the python-docx native pipeline (four gates PASS)
+- `tables/press_release.md` — press release sample + 5W mapping table
+- `tables/press_release_count.txt` — measured character-count record
+- `tools/verify_chapter.py` — 20 automated gates (one per acceptance criterion / sub-clause)
+- `verification_log.md`, `verification/VERIFICATION.md` — real run outputs (20/20 PASS, Word four-gate output)
+- `README.md` — run instructions and acceptance-criteria mapping
 
-(TODO AC 逐条：原文逐字引用 → 实现物+测试 id+真实输出。数字由 pytest 输出复制，禁手写)
+## Acceptance-criteria mapping
 
-## Verification record (real commands, raw outputs)
+1. "Each of the 5 headline structures includes 2 examples, with all main headlines not exceeding 12 characters" — five fixed structures (benefit / scenario / number / question / manifesto) × 2 examples = 10 main titles, longest 5 NFC characters; each subtitle is a separate field, longest 16 characters (limit 24). `tools/verify_chapter.py` checks `headline_structures`, `examples_each_2`, `main_title<=12`, `subtitle<=24`; out-of-limit lines are rewritten, never truncated mid-word.
+
+2. "Each of the 3 social media formats includes a template and example, with short post examples not exceeding 140 characters" — three formats: long image-text post (3-line hook, subheads, single CTA), short post, and a 30-second vertical video script (~120 characters with 0-5s / 5-18s / 18-25s / 25-30s marks). Each has a template and a filled example. The short post is 114 NFC characters (limit 140). Gates: `social_formats==3`, `template_and_example_each`, `short_post<=140`, `video_script_30s`.
+
+3. "The event introduction templates provide 3 variations: public, members-only, and closed-door" — one five-part structure (one-line highlight / who it is for / what you gain / agenda / registration notes) in three variants; the closed-door variant states the explicit rule that guest names and content details are not disclosed externally. Missing time, place, or eligibility blocks publication (Fail-Closed), no "TBD" placeholder externally. Gates: `event_variants==3`, `closed_door_rule`, `event_fail_closed`.
+
+4. "The member stories section specifies that written authorization must be obtained, and provides no fewer than 5 anonymization rules" — the section requires written authorization from the member enterprise before real information is used; otherwise anonymization applies. Seven rules: fictional company alias; initials / fictional personal names; relative time instead of precise dates; stripping identifiable titles, departments, locations; blurring logos, faces, distinctive visuals; paraphrasing identifying quotes; generalizing revenue and figures. Unverified details are removed, not guessed. Gates: `written_authorization_required`, `anonymization_rules>=5` (measured 7).
+
+5. "All examples use fictional companies and characters" — invented entities (Northwind Labs, Lumen Works, Aster Trading) and people (Ms. Rowan, Mr. Vale, both marked fictional). Denylist scan over the chapter and press release returns zero hits. Hashtags: at most 3 per post, business-relevant only (sample uses 2). Gates: `all_fictional`, `real_brand_hits==0`, `hashtags<=3`.
+
+Press release: inverted pyramid, 5W mapping table, fictional byline ("平台运营负责人（虚构）"), 941 Chinese characters in the standalone file and 1,180 in the embedded version (both within the required 800-1,200 band); no advertising-law absolutes or return guarantees. Gates: `press_5w`, `press_fictional_byline`, `press_800_1200`, `press_no_absolutives`.
+
+## Verification record (real commands and raw outputs)
+
+Environment: Windows 11 x64, Python 3.13.14. Markdown content gate + python-docx native rebuild + layout check + output QA (docx-formal-report four commands, managed venv at `D:/WorkBuddyData/.workbuddy/binaries/python/envs/html2docx/Scripts/python.exe`).
+
+`python tools/verify_chapter.py` — 20/20 PASS. Raw output (verbatim from `verification_log.md`):
 
 ```
-$ (TODO)
+PASS headline_structures: 5 structures found
+PASS examples_each_2: titles=10 subtitles=10
+PASS main_title<=12: max=5 over=[]
+PASS subtitle<=24: max=16
+PASS social_formats==3: 3 formats with templates and examples
+PASS template_and_example_each: template markers=3
+PASS short_post<=140: chars=114
+PASS video_script_30s: timestamps present
+PASS event_variants==3: public / members-only / closed-door
+PASS closed_door_rule: closed-door non-disclosure stated
+PASS event_fail_closed: missing time/place/eligibility -> no publish
+PASS written_authorization_required: required before real info
+PASS anonymization_rules>=5: rules=7
+PASS all_fictional: fictional entities=5
+PASS real_brand_hits==0: hits=[]
+PASS hashtags<=3: cap stated; sample uses 2
+PASS press_5w: 5W mapping table present
+PASS press_fictional_byline: fictional byline
+PASS press_800_1200: chinese_chars=941
+PASS press_no_absolutives: no advertising-law absolutes
+TOTAL 20/20
 ```
 
-## Scope and boundaries
+Word four gates (real output, full text in `verification/VERIFICATION.md`):
 
-(TODO 报价/排除项/revision 逐字对齐 scope.json)
+```
+内容门禁通过: 无红线词/无噪音/无装饰符。
+OK -> word/external_communication_chapter.docx
+结果: 全部清零，可交付
+[1] 真实表格 <w:tbl> 数量: 2
+[2] 文本层残留 markdown 标记: 无
+[3] 声明性文字/版本说明残留: 无
+[4] 绝对化措辞: 无
+[5] emoji: 无
+[5b] 装饰符号(箭头/星标/勾叉): 无
+产出侧 QA 结果: PASS
+```
+
+Pre-handoff mechanical check: `tools/preflight.py` reported PASS on all six gates (desensitization / banned words / number consistency / named files / screenshot validity / repository state).
+
+Domain knowledge sources (already in the local knowledge base, so no extra expert extraction was needed for this order): 知识卡-品牌文案与语气指南方法论_20261122 and 知识卡-广告法禁用词与文案合规词表_20261128.
+
+No client name, no real personal or enterprise data, no third-party SDK, no keys.
