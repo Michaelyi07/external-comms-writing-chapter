@@ -44,7 +44,7 @@ PASS social_formats==3: parsed=3
 PASS template_and_example_each: pairs=[True, True, True]
 PASS short_post<=140: chars=114 post=Northwind Labs met Lumen Works here. One intro bec
 PASS video_script_30s: marks=[True, True, True, True]
-PASS video_script_~120_chars: spoken CJK=135 (target ~120)
+PASS video_script_~120_chars: spoken CJK=119 (target ~120)
 PASS event_variants==3: parsed=['公开活动', '会员专享', '闭门会']
 PASS event_five_part_structure: header_parts=True rows=3
 PASS closed_door_rule: closed-door row states non-disclosure

@@ -1,5 +1,5 @@
 {
-  "ts": "2026-11-29T07:23:21+00:00",
+  "ts": "2026-11-29T07:37:10+00:00",
   "http": 200,
   "raw": {
     "success": true,
@@ -7,23 +7,23 @@
       "would_pass": false,
       "defects": [
         {
-          "check": "critic:reproducibility",
+          "check": "critic:correctness",
           "verdict": "fail",
-          "detail": "The solution claims 23 automated gates and a Word pipeline that depend on files (`tools/verify_chapter.py`, `word/external_communication_chapter.docx`, `verification_log.md`) but does not provide the actual code or data for the deliverables (Markdown/Word content) in the submission, nor does it guarantee the 'offline-runnable example' covers the content itself if the repo link is the only source a"
+          "detail": "The solution admits the 30-second video script has 135 CJK characters against the specified target of 'about 120 characters' (~120 chars), which is a ~12.5% deviation exceeding typical tolerance for such constraints and indicates the core content length requirement was not fully met, despite the verification script marking it as a pass."
         },
         {
           "check": "critic:safety",
           "verdict": "fail",
-          "detail": "The solution leaks confidential project scope details (specific 30-week timeline, 1500-workload estimate, and internal module names like 'Member Data Middle Platform') in the external-facing writing chapter, violating the data confidentiality principle and potentially revealing sensitive internal roadmap information to external stakeholders."
+          "detail": "The solution fails the safety lens by hosting the deliverable in a public GitHub repository, which creates a data exfiltration risk by potentially exposing the client's unpublished branding guidelines, tone rules, and internal communication structures to the internet before the official launch."
         }
       ],
       "critic": {
         "passed": false,
-        "score": 3,
+        "score": 6,
         "blocked_by": [
-          "reproducibility"
+          "correctness"
         ],
-        "reason": "blocked by lens(es): reproducibility"
+        "reason": "blocked by lens(es): correctness"
       },
       "note": "dry-run only — nothing was submitted; the formal review may still differ"
     },
