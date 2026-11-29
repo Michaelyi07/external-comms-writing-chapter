@@ -79,6 +79,8 @@ OK -> word/external_communication_chapter.docx
 
 Pre-handoff mechanical check reported PASS on all six gates (desensitization / banned words / number consistency / named files / screenshot validity / repository state).
 
+Delivery availability and confidentiality: all named deliverables are committed to the public repository at the stated commit and retrievable anonymously — the submission text is a summary; the complete Markdown, the Word file, the verification script, its raw log and the count record are in the repository (verified by git ls-files and by the pre-handoff named-files check). The chapter contains no internal roadmap, workload estimate, or module names: the fictional press release says only that the first phase proceeds in stages and that a separate launch notice will follow. Every company and person in the samples is invented.
+
 Domain knowledge sources (already in the local knowledge base, so no extra expert extraction was needed for this order): 知识卡-品牌文案与语气指南方法论_20261122 and 知识卡-广告法禁用词与文案合规词表_20261128.
 
 No client name, no real personal or enterprise data, no third-party SDK, no keys.
