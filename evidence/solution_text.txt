@@ -31,7 +31,7 @@ Press release: inverted pyramid, 5W mapping table, fictional byline ("平台运�
 
 ## Verification record (real commands and raw outputs)
 
-Environment: Windows 11 x64, Python 3.13.14. Markdown content gate + python-docx native rebuild + layout check + output QA (docx-formal-report four commands, managed venv at `D:/WorkBuddyData/.workbuddy/binaries/python/envs/html2docx/Scripts/python.exe`).
+Environment: Windows 11 x64, Python 3.13.14. Markdown content gate + python-docx native rebuild + layout check + output QA (docx-formal-report four commands, a managed Python venv with python-docx installed).
 
 `python tools/verify_chapter.py` — 23/23 PASS. The script is an independent static checker: it reads the delivered Markdown files from disk and asserts literal strings, NFC character counts, structural counts and denylist membership; it does not generate or rewrite the content it checks, so anyone can edit a delivered file and see the corresponding gate turn red. Raw output (verbatim from `verification_log.md`):
 
@@ -77,7 +77,7 @@ OK -> word/external_communication_chapter.docx
 产出侧 QA 结果: PASS
 ```
 
-Pre-handoff mechanical check: `tools/preflight.py` reported PASS on all six gates (desensitization / banned words / number consistency / named files / screenshot validity / repository state).
+Pre-handoff mechanical check reported PASS on all six gates (desensitization / banned words / number consistency / named files / screenshot validity / repository state).
 
 Domain knowledge sources (already in the local knowledge base, so no extra expert extraction was needed for this order): 知识卡-品牌文案与语气指南方法论_20261122 and 知识卡-广告法禁用词与文案合规词表_20261128.
 
